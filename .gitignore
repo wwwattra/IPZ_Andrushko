@@ -8,4 +8,4 @@ server.log
 obj/
 mscorlib.dll
 *.nlp
-bin/ru/
+mscorlib.resources.dll
