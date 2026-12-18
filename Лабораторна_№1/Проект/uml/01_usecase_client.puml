@@ -1,0 +1,37 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+actor "Викладач" as Teacher
+actor "Адміністратор" as Admin
+Admin --|> Teacher
+rectangle "Клієнтська частина: Рейтинг студентів" {
+  usecase "Увійти в систему" as UC1
+  usecase "Переглянути рейтинг" as UC2
+  usecase "Відфільтрувати рейтинг\nза групою" as UC3
+  usecase "Переглянути список студентів" as UC4
+  usecase "Додати студента" as UC5
+  usecase "Редагувати студента" as UC6
+  usecase "Видалити студента" as UC7
+  usecase "Переглянути оцінки студента" as UC8
+  usecase "Поставити / змінити оцінку" as UC9
+  usecase "Знайти кращих студентів" as UC10
+  usecase "Знайти студента" as UC11
+  usecase "Перевірити введені дані" as UCV
+}
+Teacher --> UC1
+Teacher --> UC2
+Teacher --> UC4
+Teacher --> UC8
+Teacher --> UC9
+Teacher --> UC10
+Teacher --> UC11
+Admin --> UC5
+Admin --> UC6
+Admin --> UC7
+UC3 .> UC2 : <<extend>>
+UC5 ..> UCV : <<include>>
+UC6 ..> UCV : <<include>>
+UC9 ..> UCV : <<include>>
+UC2 ..> UC1 : <<include>>
+@enduml

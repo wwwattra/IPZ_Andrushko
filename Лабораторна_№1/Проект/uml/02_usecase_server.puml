@@ -1,0 +1,41 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+actor "Клієнтська програма" as Client
+actor "Адміністратор сервера" as Operator
+database "БД Access\n(rating.accdb)" as DB
+rectangle "Серверна частина" {
+  usecase "Запустити сервер" as S1
+  usecase "Створити та заповнити БД\n(перший запуск)" as S2
+  usecase "Прийняти TCP-підключення" as S3
+  usecase "Авторизувати користувача" as S4
+  usecase "Обробити команду" as S5
+  usecase "Видати довідники\n(групи, дисципліни)" as S6
+  usecase "Змінити дані студентів" as S7
+  usecase "Записати оцінку" as S8
+  usecase "Розрахувати рейтинг" as S9
+  usecase "Сформувати TOP кращих" as S10
+  usecase "Виконати пошук" as S11
+  usecase "Записати журнал (server.log)" as S12
+}
+Operator --> S1
+S1 ..> S2 : <<include>>
+Client --> S3
+Client --> S4
+Client --> S5
+S5 <.. S6 : <<extend>>
+S5 <.. S7 : <<extend>>
+S5 <.. S8 : <<extend>>
+S5 <.. S9 : <<extend>>
+S5 <.. S11 : <<extend>>
+S10 ..> S9 : <<include>>
+S5 <.. S10 : <<extend>>
+S5 ..> S12 : <<include>>
+S2 --> DB
+S6 --> DB
+S7 --> DB
+S8 --> DB
+S9 --> DB
+S11 --> DB
+@enduml

@@ -1,0 +1,11 @@
+# У репозиторій потрапляють лише теки лабораторних і README
+/*
+!/.gitignore
+!/README.md
+!/Лабораторна_№*/
+*.laccdb
+server.log
+obj/
+mscorlib.dll
+*.nlp
+bin/ru/

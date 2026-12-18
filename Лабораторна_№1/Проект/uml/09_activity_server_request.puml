@@ -1,0 +1,39 @@
+@startuml
+title Сервер: обробка команди
+start
+:Отримати Request;
+if (Command порожня?) then (так)
+  :Fail «Порожня команда»;
+  stop
+endif
+if (Команда PING або LOGIN?) then (так)
+elseif (Сесія авторизована?) then (так)
+else (ні)
+  :Fail «Потрібна авторизація»;
+  stop
+endif
+switch (Command)
+case (LOGIN)
+  :Обчислити SHA-256 пароля;
+  :Знайти користувача в Users;
+  :Запам'ятати роль у сесії;
+case (ADD/UPDATE/DELETE_STUDENT)
+  if (Роль admin?) then (ні)
+    :Fail «Недостатньо прав»;
+    stop
+  endif
+  :Перевірити ПІБ, групу, e-mail;
+  :INSERT / UPDATE / DELETE\nу таблиці Students;
+case (ADD_GRADE)
+  :Перевірити бал 0..100,\nстудента і дисципліну;
+  :Замінити оцінку в Grades;
+case (GET_RATING / GET_TOP)
+  :Розрахувати рейтинг;
+case (SEARCH)
+  :SELECT ... LIKE '%текст%';
+case (інша)
+  :Fail «Невідома команда»;
+endswitch
+:Сформувати Response (Ok, Error, Data);
+stop
+@enduml
